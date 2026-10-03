@@ -1,0 +1,30 @@
+{
+  "label": "v4.34.1",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "declarations": 807639,
+  "theorems": 544887,
+  "definitions": 233572,
+  "other": 29165,
+  "axioms": 15,
+  "modules": 10825,
+  "axiom_roster": [
+    "Classical.choice",
+    "Lean.ofReduceBool",
+    "Lean.ofReduceNat",
+    "Lean.trustCompiler",
+    "Quot.lcInv",
+    "Quot.sound",
+    "isScalarObj",
+    "lcAny",
+    "lcCast",
+    "lcErased",
+    "lcProof",
+    "lcUnreachable",
+    "lcVoid",
+    "propext",
+    "sorryAx"
+  ],
+  "malformed_rows": 0,
+  "graph_digest": "d08405eb4bc32abbf810e25b99764c7f"
+}
