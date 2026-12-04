@@ -1,0 +1,27 @@
+{
+  "label": "v4.36.0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "declarations": 825472,
+  "theorems": 555016,
+  "definitions": 240491,
+  "other": 29953,
+  "axioms": 12,
+  "modules": 11098,
+  "axiom_roster": [
+    "Classical.choice",
+    "Quot.lcInv",
+    "Quot.sound",
+    "isScalarObj",
+    "lcAny",
+    "lcCast",
+    "lcErased",
+    "lcProof",
+    "lcUnreachable",
+    "lcVoid",
+    "propext",
+    "sorryAx"
+  ],
+  "malformed_rows": 0,
+  "graph_digest": "330f34a8d73873b67bf6dba1f444322d"
+}
