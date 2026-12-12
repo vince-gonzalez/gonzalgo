@@ -66,6 +66,38 @@ ESCAPE_HATCHES: dict[str, str] = {
 #: Presence of these says nothing; excluded from the headline count.
 UNREMARKABLE = frozenset({"propext", "Quot.sound"})
 
+#: The only axioms a theorem may reach without being reported by `trust`.
+#: Everything else is checked by allow-list, not deny-list: from Lean 4.2x,
+#: `native_decide` no longer routes through `Lean.ofReduceBool` but adds a fresh
+#: axiom per use, named `<decl>._native.native_decide.ax_<i>_<j>`, which no fixed
+#: list of names can anticipate. A user `axiom` declaration is caught the same way.
+STANDARD = frozenset({"propext", "Classical.choice", "Quot.sound"})
+
+
+def is_native_axiom(name: str) -> bool:
+    """A per-use axiom that `native_decide` emits in place of `Lean.ofReduceBool`."""
+    return "._native." in name
+
+
+def trust_axioms(g) -> list[tuple[str, str]]:
+    """Every axiom in the graph that `trust` must check, with its note.
+
+    The named escape hatches first, in their usual order, then every other
+    declared axiom outside `STANDARD`, sorted. A row here is a finding only if a
+    theorem reaches it; declaring one is not.
+    """
+    rows = [(n, note) for n, note in ESCAPE_HATCHES.items()
+            if n not in STANDARD]
+    named = set(ESCAPE_HATCHES)
+    extra = sorted(g.names[i] for i, k in g.kind.items()
+                   if k == "A" and g.names[i] not in named
+                   and g.names[i] not in STANDARD)
+    for n in extra:
+        rows.append((n, "native_decide - per-use axiom, trusts the compiler"
+                     if is_native_axiom(n) else
+                     "declared axiom - not one of Lean's three standard axioms"))
+    return rows
+
 
 #: The kinds Split.lean emits: axiom, theorem, definition, anything else.
 #: A file with rows but none of these is not a dump.

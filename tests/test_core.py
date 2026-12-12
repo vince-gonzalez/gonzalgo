@@ -318,6 +318,58 @@ def test_declared_but_unreached_trust_axiom_is_not_a_finding(tmp_path, capsys):
     assert "CLEAN" in capsys.readouterr().out
 
 
+# The shape Lean v4.33.1 writes for `theorem t : 2 + 2 = 4 := by native_decide`:
+# no Lean.ofReduceBool at all, one fresh axiom per use.
+NATIVE_DUMP = ("A\tpropext\t\t\n"
+               "A\tt._native.native_decide.ax_1_1\t\t\n"
+               "T\tt\tNat\tt._native.native_decide.ax_1_1\n")
+
+
+def test_native_decide_per_use_axiom_fails_the_gate(tmp_path, capsys):
+    """Before 0.5.7 this passed: the deny-list knew Lean.ofReduceBool, and
+    newer Lean emits a per-use axiom instead."""
+    from gonzalgo.cli import main
+    p = tmp_path / "d.tsv"
+    p.write_text(NATIVE_DUMP, encoding="utf-8")
+    assert main(["trust", str(p), "--fail-on-trust"]) == 1
+    assert "native_decide" in capsys.readouterr().out
+
+
+def test_any_declared_axiom_a_theorem_reaches_fails_the_gate(tmp_path, capsys):
+    from gonzalgo.cli import main
+    p = tmp_path / "d.tsv"
+    p.write_text("A\tmy_axiom\t\t\nT\tt\tNat\tmy_axiom\n", encoding="utf-8")
+    assert main(["trust", str(p), "--fail-on-trust"]) == 1
+    assert "declared axiom" in capsys.readouterr().out
+
+
+def test_the_three_standard_axioms_still_pass(tmp_path, capsys):
+    from gonzalgo.cli import main
+    p = tmp_path / "d.tsv"
+    p.write_text("A\tpropext\t\t\nA\tClassical.choice\t\t\nA\tQuot.sound\t\t\n"
+                 "T\tt\tNat\tpropext Classical.choice Quot.sound\n", encoding="utf-8")
+    assert main(["trust", str(p), "--fail-on-trust"]) == 0
+
+
+def test_profile_counts_native_axioms_as_compiler_trusted(tmp_path):
+    import json
+    from gonzalgo.cli import main
+    p = tmp_path / "d.tsv"
+    p.write_text(NATIVE_DUMP, encoding="utf-8")
+    out = tmp_path / "ktp.json"
+    main(["profile", str(p), "--out", str(out)])
+    prof = json.loads(out.read_text(encoding="utf-8"))
+    assert prof["compiler_trusted"]["theorems_reaching"] == 1
+
+
+def test_mcp_audit_trust_flags_native_axiom(tmp_path):
+    pytest.importorskip("mcp")
+    from gonzalgo import mcp_server
+    p = tmp_path / "d.tsv"
+    p.write_text(NATIVE_DUMP, encoding="utf-8")
+    assert mcp_server.audit_trust(str(p))["clean"] is False
+
+
 # ---- MCP server ----------------------------------------------------------
 
 def test_mcp_scope_refuses_the_questions_it_cannot_answer():

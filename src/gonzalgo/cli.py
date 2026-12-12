@@ -203,7 +203,8 @@ def cmd_trust(args) -> int:
     thms = [i for i, k in g.kind.items() if k == "T"]
     print(f"  {'axiom':<22}{'declared':>9}{'direct':>8}{'theorems':>10}   note")
     flagged = []
-    for name, note in lean.ESCAPE_HATCHES.items():
+    extra = [r for r in lean.trust_axioms(g) if r[0] not in lean.ESCAPE_HATCHES]
+    for name, note in list(lean.ESCAPE_HATCHES.items()) + extra:
         if name not in g.ids:
             print(f"  {name:<22}{'absent':>9}{'-':>8}{'-':>10}   not in this environment")
             continue
@@ -218,9 +219,9 @@ def cmd_trust(args) -> int:
     # A trust axiom that no THEOREM reaches is not a finding. Lean's environment
     # necessarily contains the primitives `native_decide` is built from; what
     # matters is whether any mathematical result rests on them.
-    worry = [f for f in flagged
-             if f[0] in ("sorryAx", "Lean.ofReduceBool", "Lean.ofReduceNat",
-                         "Lean.trustCompiler") and f[2] > 0]
+    # Allow-list, not deny-list: any axiom outside the standard three that a
+    # theorem reaches is a finding, including native_decide's per-use axioms.
+    worry = [f for f in flagged if f[0] not in lean.STANDARD and f[2] > 0]
     if not worry:
         print("  CLEAN: no theorem here rests on an unfinished proof or on the")
         print("  compiler. Trust axioms may be declared - Lean's environment always")
@@ -348,7 +349,10 @@ def cmd_profile(args) -> int:
         "counts": {"theorems": n_thms, "declarations": len(g.kind)},
         "unfinished": hatch(["sorryAx"]),
         "compiler_trusted": hatch(["Lean.ofReduceBool", "Lean.ofReduceNat",
-                                   "Lean.trustCompiler"]),
+                                   "Lean.trustCompiler"]
+                                  + sorted(n for n in g.names
+                                           if lean.is_native_axiom(n)
+                                           and g.kind.get(g.ids[n]) == "A")),
         "assumptions": assumptions,
     }
 

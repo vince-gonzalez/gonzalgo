@@ -210,7 +210,8 @@ def audit_trust(dump: str) -> dict[str, Any]:
     thms = [i for i, k in g.kind.items() if k == "T"]
     out: dict[str, Any] = {"theorems": len(thms), "axioms": {}}
     worrying = []
-    for name, note in lean.ESCAPE_HATCHES.items():
+    extra = [r for r in lean.trust_axioms(g) if r[0] not in lean.ESCAPE_HATCHES]
+    for name, note in list(lean.ESCAPE_HATCHES.items()) + extra:
         if name not in g.ids:
             out["axioms"][name] = {"declared": False}
             continue
@@ -222,7 +223,7 @@ def audit_trust(dump: str) -> dict[str, Any]:
             "declared": True, "direct_users": direct,
             "theorems_reaching": n, "note": note,
         }
-        if n and name not in lean.UNREMARKABLE and name != "Classical.choice":
+        if n and name not in lean.STANDARD:
             worrying.append((name, n))
     out["clean"] = not worrying
     out["verdict"] = (

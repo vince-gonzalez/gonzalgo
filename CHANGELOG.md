@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.7 — 2026-12-12
+
+**`trust` now checks by allow-list.** Before this release `trust --fail-on-trust`
+failed a dump only on four fixed names: `sorryAx`, `Lean.ofReduceBool`,
+`Lean.ofReduceNat` and `Lean.trustCompiler`. On Lean v4.33.1, `native_decide`
+does not route through `Lean.ofReduceBool`. It adds a fresh axiom for each use,
+named `<decl>._native.native_decide.ax_<i>_<j>`, so a `native_decide` proof
+passed the gate. Found while auditing a public proof leaderboard: the
+`native_decide` control passed when it should have failed.
+
+Now any axiom a theorem reaches, other than `propext`, `Classical.choice` and
+`Quot.sound`, is reported and fails the gate. That covers the per-use
+`native_decide` axioms (labelled as such) and any user `axiom` declaration. The
+same rule applies to the MCP tool `audit_trust`, and `profile` counts per-use
+`native_decide` axioms under `compiler_trusted`. An axiom that no theorem
+reaches is still not a finding.
+
 ## 0.3.0 — 2026-08-04
 
 **`gonzalgo trust`** — what a project is actually trusting, and how far it has
