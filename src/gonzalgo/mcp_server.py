@@ -163,7 +163,7 @@ def how_to_extract(project_dir: str = ".", root_module: str = "MyProject") -> di
         ),
         "ci_alternative": (
             "To run this on every commit instead of by hand, add the GitHub "
-            "Action: `uses: zengineco/gonzalgo@v1` with `module: <root>`. It "
+            "Action: `uses: vince-gonzalez/gonzalgo@v1` with `module: <root>`. It "
             "fails the build if any theorem rests on an unfinished proof or on "
             "the compiler."
         ),
