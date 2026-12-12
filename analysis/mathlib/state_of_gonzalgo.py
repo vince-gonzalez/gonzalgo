@@ -51,7 +51,7 @@ if o:
 
 print("\n" + "=" * 74)
 print("GitHub")
-for repo in ("zengineco/gonzalgo", "leanprover-community/axiom-audit",
+for repo in ("vince-gonzalez/gonzalgo", "leanprover-community/axiom-audit",
              "leanprover-community/mathlib4"):
     r = safe(repo, lambda: get(f"https://api.github.com/repos/{repo}"))
     if r:
@@ -103,7 +103,7 @@ else:
 print("\n" + "=" * 74)
 print("Lean ecosystem presence")
 r = safe("reservoir", lambda: get(
-    "https://reservoir.lean-lang.org/api/v1/packages/zengineco/gonzalgo"))
+    "https://reservoir.lean-lang.org/api/v1/packages/vince-gonzalez/gonzalgo"))
 if r:
     print(f"  Reservoir: listed — {json.dumps(r)[:160]}")
 else:
