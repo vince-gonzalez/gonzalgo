@@ -26,7 +26,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zengineco/gonzalgo",
+      "identifier": "https://github.com/vince-gonzalez/gonzalgo",
       "relation": "isSupplementTo",
       "resource_type": "software",
       "scheme": "url"

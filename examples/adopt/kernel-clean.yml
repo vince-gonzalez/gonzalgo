@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: zengineco/gonzalgo@main
+      - uses: vince-gonzalez/gonzalgo@main
         with:
           # Root module to audit. Everything it transitively imports is
           # included. Leave unset to use the lakefile's default target.

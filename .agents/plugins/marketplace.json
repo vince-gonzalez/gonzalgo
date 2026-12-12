@@ -8,7 +8,7 @@
       "name": "lean-axiom-provenance",
       "source": {
         "source": "url",
-        "url": "https://github.com/zengineco/gonzalgo.git",
+        "url": "https://github.com/vince-gonzalez/gonzalgo.git",
         "ref": "main"
       },
       "policy": {

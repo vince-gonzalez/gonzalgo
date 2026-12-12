@@ -161,7 +161,7 @@ footer {{ border-top:1px solid var(--border); margin-top:3.5rem; padding:2rem 0;
   <a href="/" class="logo">F-KEYS</a>
   <div style="display:flex;gap:1.5rem;font-size:.9rem;">
     <a href="/gonzalgo/">gonzalgo</a>
-    <a href="https://github.com/zengineco/gonzalgo">GitHub</a>
+    <a href="https://github.com/vince-gonzalez/gonzalgo">GitHub</a>
   </div>
 </nav>
 <main>

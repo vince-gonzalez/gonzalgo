@@ -7,7 +7,7 @@
     "https://doi.org/10.5281/zenodo.21769846",
     "swh:1:dir:871f62fca5b737da9b4f99516d3689d23ffbc60d;origin=https://github.com/zengineco/gonzalgo;visit=swh:1:snp:b2955af0bc594c5972fcaf7689365c9243d3b9fb;anchor=swh:1:rev:1eb3a0c60ac249792fffde96ff825a5a21128788"
   ],
-  "codeRepository": "https://github.com/zengineco/gonzalgo",
+  "codeRepository": "https://github.com/vince-gonzalez/gonzalgo",
   "archivedAt": "https://archive.softwareheritage.org/swh:1:dir:871f62fca5b737da9b4f99516d3689d23ffbc60d;origin=https://github.com/zengineco/gonzalgo;visit=swh:1:snp:b2955af0bc594c5972fcaf7689365c9243d3b9fb;anchor=swh:1:rev:1eb3a0c60ac249792fffde96ff825a5a21128788",
   "downloadUrl": "https://pypi.org/project/gonzalgo/",
   "url": "https://f-keys.com/gonzalgo/",
